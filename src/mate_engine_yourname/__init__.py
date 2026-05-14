@@ -1,5 +1,5 @@
-from mate_bench.plugin import EnginePlugin, PluginManifest
-from mate_bench.schema import ModelInfo, GenerateResult
+from mate_bench.plugin import PluginManifest
+from mate_bench.schema import ModelInfo
 
 
 class YourEngine:
@@ -26,7 +26,7 @@ class YourEngine:
         """Return metadata for a model by name."""
         raise NotImplementedError
 
-    def generate(self, model: str, prompt: str, options: dict | None = None) -> GenerateResult:
+    def generate(self, model: str, prompt: str, options: dict | None = None):
         """
         Run a single generation and return the result.
 
