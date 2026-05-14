@@ -1,0 +1,33 @@
+[project]
+# TODO: rename to "mate-engine-yourname"
+name = "mate-engine-yourname"
+version = "0.1.0"
+description = "YOUR ENGINE plugin for mate-bench"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Your Name", email = "you@example.com"}]
+dependencies = [
+    "mate-bench>=0.1,<0.2",
+    # TODO: add your inference backend SDK here
+]
+
+[project.urls]
+Homepage = "https://github.com/YOU/mate-engine-yourname"
+
+# TODO: rename the entry point key and module path
+[project.entry-points."mate_bench.engine"]
+yourname = "mate_engine_yourname:YourEngine"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+markers = ["integration: requires the backend to be running"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# TODO: rename the package directory
+[tool.hatch.build.targets.wheel]
+packages = ["src/mate_engine_yourname"]
